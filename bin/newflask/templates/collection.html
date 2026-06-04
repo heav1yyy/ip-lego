@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ collection.name }} — LEGO Store{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h2>{{ collection.name }}</h2>
+            <p>{{ collection.description }}</p>
+        </div>
+        <div class="col text-end">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">← Назад к коллекциям</a>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for set in sets %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="set-card h-100">
+                <img src="{{ url_for('static', filename='images/' + set.image) }}"
+                     class="img-fluid"
+                     alt="{{ set.name }}">
+                <div class="card-body">
+                    <h6 class="card-title">{{ set.name }}</h6>
+                    <p class="price text-primary fw-bold">{{ set.price }} руб.</p>
+                    <form method="post" action="{{ url_for('add_to_cart', set_id=set.id) }}">
+                        <div class="input-group mb-3">
+                            <input type="number" name="quantity" value="1" min="1" max="10"
+                                   class="form-control" style="max-width: 80px;">
+                            <button type="submit" class="btn btn-primary">В корзину</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

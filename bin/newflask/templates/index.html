@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <section class="hero-section text-center mb-5">
+        <div class="container">
+            <h1 class="display-4">Добро пожаловать в LEGO магазин Куботека>!</h1>
+            <p class="lead">Лучшие наборы по выгодным ценам — от City до Minecraft и Disney!</p>
+            <a href="{{ url_for('index') }}#collections" class="btn btn-light btn-lg">Посмотреть коллекции</a>
+        </div>
+    </section>
+
+    <div class="row" id="collections">
+        {% for collection in collections %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="collection-card">
+                <img src="{{ url_for('static', filename='images/' + collection.image) }}"
+                     class="card-img-top"
+                     alt="{{ collection.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ collection.name }}</h5>
+                    <p class="card-text">{{ collection.description }}</p>
+                    <a href="{{ url_for('collection', collection_id=collection.id) }}"
+                       class="btn btn-primary w-100">Посмотреть наборы</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

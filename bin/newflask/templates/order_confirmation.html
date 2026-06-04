@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Заказ оформлен — LEGO Store{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="alert alert-success" role="alert">
+        <i class="fas fa-check-circle fa-3x mb-3"></i>
+        <h2>Заказ №{{ order.id }} успешно оформлен!</h2>
+        <p>Спасибо за покупку. Мы скоро свяжемся с вами для уточнения деталей.</p>
+    </div>
+
+    <h4 class="mb-4">Состав заказа:</h4>
+    <ul class="list-group mb-5 mx-auto" style="max-width: 600px;">
+        {% for item in order.items %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div class="text-start">
+                <strong>{{ item.name }}</strong>
+                <span class="text-muted d-block">— {{ item.quantity }} шт. × {{ item.price }} руб.</span>
+            </div>
+            <span>{{ item.price * item.quantity }} руб.</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Итого к оплате</h5>
+                    <p class="card-text fs-3 text-primary fw-bold">{{ order.total }} руб.</p>
+                    <p class="card-text">
+                        Способ оплаты:
+                        {% if order.payment_method == 'card' %}
+                            Банковская карта
+                        {% elif order.payment_method == 'sbp' %}
+                            СБП
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">На главную</a>
+</div>
+{% endblock %}

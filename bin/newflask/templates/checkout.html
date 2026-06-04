@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Оформление заказа — LEGO Store{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Оформление заказа</h2>
+    <div class="row">
+        <div class="col-lg-8">
+            <h4>Товары в заказе:</h4>
+            <ul class="list-group mb-4">
+                {% for item in cart_items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ item.name }}</strong>
+                        <span class="text-muted"> — {{ item.quantity }} шт.</span>
+                    </div>
+                    <span>{{ item.price * item.quantity }} руб.</span>
+                </li>
+                {% endfor %}
+            </ul>
+            <h5>Итого: <span class="text-primary">{{ total_price }} руб.</span></h5>
+        </div>
+        <div class="col-lg-4">
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Способ оплаты:</label>
+                    <div>
+                        <input type="radio" name="payment_method" value="card" id="card" checked>
+                        <label for="card">Банковская карта</label>
+                    </div>
+                    <div>
+                        <input type="radio" name="payment_method" value="sbp" id="sbp">
+                        <label for="sbp">СБП (по номеру телефона)</label>
+                    </div>
+                </div>
+
+                <!-- Поля для оплаты картой -->
+                <div id="card_fields">
+                    <div class="mb-3">
+                        <label for="card_number" class="form-label">Номер карты</label>
+                        <input type="text" class="form-control" id="card_number" name="card_number" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="expiry" class="form-label">Срок действия</label>
+                            <input type="text" class="form-control" id="expiry" name="expiry" placeholder="MM/YY">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="cvv" class="form-label">CVV</label>
+                            <input type="text" class="form-control" id="cvv" name="cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Поле для СБП -->
+                <div id="sbp_fields" style="display: none;">
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Номер телефона для СБП</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="+7 (999) 123-45-67">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Оплатить</button>
+                <a href="{{ url_for('cart') }}" class="btn btn-secondary w-100 mt-2">Вернуться в корзину</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Переключение между формами оплаты
+document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        document.getElementById('card_fields').style.display = this.value === 'card' ? 'block' : 'none';
+        document.getElementById('sbp_fields').style.display = this.value === 'sbp' ? 'block' : 'none';
+    });
+});
+</script>
+{% endblock %}

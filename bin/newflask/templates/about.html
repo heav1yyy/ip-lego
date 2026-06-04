@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}О нас — LEGO Store{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h1 class="text-center mb-5">О нашем магазине</h1>
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h3>Почему выбирают нас?</h3>
+                    <ul>
+                        <li>✅ Оригинальные наборы LEGO по выгодным ценам</li>
+                        <li>✅ Быстрая доставка по всей России</li>
+                        <li>✅ Гарантия качества и подлинности товаров</li>
+                        <li>✅ Удобный возврат и поддержка клиентов</li>
+                    </ul>
+                    <hr>
+                    <p>Мы работаем с 2026 года и за это время заслужили доверие тысячи покупателей. Наш ассортимент постоянно пополняется — от классических наборов до эксклюзивных серий.</p>
+                    <p>Если у вас есть вопросы, свяжитесь с нами любым удобным способом!</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="mailto:info@legostore.ru" class="btn btn-outline-primary">Написать на email</a>
+                        <a href="https://t.me/your_telegram_channel" target="_blank" class="btn btn-telegram">
+                            <i class="fab fa-telegram me-2"></i>Написать в Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
